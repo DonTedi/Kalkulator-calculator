@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DonTedi – Dog Age Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#11121c;color:white;font-family:Arial,sans-serif}
+main{max-width:520px;margin:auto;background:#20212e;padding:20px;border-radius:24px;box-shadow:0 6px 30px #0006}
+header{text-align:center}
+.banner{background:#d71920;color:white;padding:14px;border-radius:12px;font-size:30px;font-weight:bold}
+.weekly{background:#ffdf00;color:black;padding:10px;font-weight:bold;border-radius:8px}
+.photo{width:100%;max-width:290px;height:auto;display:block;margin:20px auto;border-radius:18px;border:2px solid #d5ad55}
+h1{font-size:27px;color:#ffdf80}
+button,select{font-size:16px;padding:12px;border-radius:10px;border:1px solid #ccc}
+button{cursor:pointer}
+.languages{display:flex;justify-content:center;gap:10px;margin-bottom:16px}
+.languages button{background:#343544;color:white}
+select,input{width:100%;margin:14px 0}
+input{accent-color:#e8bc50}
+label{font-weight:bold;display:block;margin-top:18px}
+.result{text-align:center;background:#ffedbb;color:#30251d;padding:24px;border-radius:18px;margin:20px 0}
+output{display:block;font-size:72px;color:#b51c20;font-weight:bold}
+.copy{width:100%;background:#c71920;color:white;border:0;font-weight:bold}
+small{display:block;line-height:1.6;margin:20px 0;color:#ddd}
+footer{text-align:center;font-size:12px;color:#d5ad55;line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="languages">
+<button onclick="setLanguage(false)">🇵🇱 Polski</button>
+<button onclick="setLanguage(true)">🇬🇧 English</button>
+</div>
+
+<div class="banner" id="brand">🐾 PIES RADZI</div>
+<div class="weekly" id="weekly">W KAŻDĄ ŚRODĘ</div>
+
+<img class="photo"
+src="B94ABF26-8B39-4280-8426-73796C067A1C.png"
+alt="Tedi">
+
+<h1 id="title">Kalkulator wieku psa</h1>
+<p id="intro">Sprawdź, ile ludzkich lat ma Twój pies!</p>
+</header>
+
+<label id="sizeLabel" for="size">Waga dorosłego psa</label>
+<select id="size" onchange="calculate()">
+<option value="0">Mały – do 9 kg (np. Shih Tzu)</option>
+<option value="1">Średni – powyżej 9 do 23 kg</option>
+<option value="2">Duży – powyżej 23 do 40 kg</option>
+<option value="3">Olbrzymi – powyżej 40 kg</option>
+</select>
+
+<label for="age">
+<span id="ageLabel">Wiek psa w latach:</span>
+<span id="years">5</span>
+</label>
+
+<input id="age" type="range" min="1" max="20" value="5" oninput="calculate()">
+
+<div class="result">
+<span id="resultLabel">Odpowiednik ludzkiego wieku</span>
+<output id="result" aria-live="polite">36</output>
+<span id="unit">lat</span>
+<p>🐾 ❤️ 🐾</p>
+</div>
+
+<button class="copy" id="copy" onclick="copyResult()">Skopiuj wynik</button>
+
+<small id="note">Wynik orientacyjny. Psy nie starzeją się według zasady 1 rok = 7 lat. Tempo starzenia zależy od wielkości, rasy, genetyki i zdrowia. Wyniki dla bardzo starych psów są szczególnie niepewne.</small>
+
+<footer>
+© 2026 DonTedi – Pies radzi<br>
+Tedi z miłością ❤️<br>
+Wszelkie prawa zastrzeżone.<br>
+All rights reserved.
+</footer>
+</main>
+
+<script>
+const data=[
+[15,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96],
+[15,24,28,32,36,42,47,51,56,60,65,69,74,78,83,87,92,96,101,105],
+[15,24,28,32,36,45,50,55,61,66,72,77,82,88,93,99,104,110,115,120],
+[12,22,31,38,45,49,56,64,71,79,86,93,100,107,114,121,128,135,142,149]
+];
+
+let english=false;
+const el=id=>document.getElementById(id);
+
+function calculate(){
+const age=Number(el("age").value);
+const size=Number(el("size").value);
+el("years").textContent=age;
+el("result").textContent=data[size][age-1];
+el("copy").textContent=english?"Copy result":"Skopiuj wynik";
+}
+
+function setLanguage(value){
+english=value;
+document.documentElement.lang=english?"en":"pl";
+el("brand").textContent=english?"🐾 DOG ADVICE":"🐾 PIES RADZI";
+el("weekly").textContent=english?"EVERY WEDNESDAY":"W KAŻDĄ ŚRODĘ";
+el("title").textContent=english?"Dog Age Calculator":"Kalkulator wieku psa";
+el("intro").textContent=english?"Find out your dog's age in human years!":"Sprawdź, ile ludzkich lat ma Twój pies!";
+el("sizeLabel").textContent=english?"Adult dog weight":"Waga dorosłego psa";
+el("ageLabel").textContent=english?"Dog's age in years:":"Wiek psa w latach:";
+el("resultLabel").textContent=english?"Approximate human age":"Odpowiednik ludzkiego wieku";
+el("unit").textContent=english?"years":"lat";
+
+const options=el("size").options;
+options[0].textContent=english?"Small – up to 9 kg (e.g. Shih Tzu)":"Mały – do 9 kg (np. Shih Tzu)";
+options[1].textContent=english?"Medium – over 9 to 23 kg":"Średni – powyżej 9 do 23 kg";
+options[2].textContent=english?"Large – over 23 to 40 kg":"Duży – powyżej 23 do 40 kg";
+options[3].textContent=english?"Giant – over 40 kg":"Olbrzymi – powyżej 40 kg";
+
+el("note").textContent=english?"Approximate estimate. Dogs do not age according to the 1 year = 7 years rule. Aging depends on size, breed, genetics and health. Estimates for very old dogs are especially uncertain.":"Wynik orientacyjny. Psy nie starzeją się według zasady 1 rok = 7 lat. Tempo starzenia zależy od wielkości, rasy, genetyki i zdrowia. Wyniki dla bardzo starych psów są szczególnie niepewne.";
+calculate();
+}
+
+async function copyResult(){
+const text=english?
+"My dog is approximately "+el("result").textContent+" human years old! 🐾 DonTedi: "+location.href:
+"Mój pies ma odpowiednik "+el("result").textContent+" ludzkich lat! 🐾 Kalkulator DonTediego: "+location.href;
+
+try{
+await navigator.clipboard.writeText(text);
+el("copy").textContent=english?"Copied!":"Skopiowano!";
+}catch(e){
+window.prompt(english?"Copy your result":"Skopiuj wynik",text);
+}
+}
+calculate();
+</script>
+</body>
+</html>
